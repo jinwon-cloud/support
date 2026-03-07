@@ -425,3 +425,87 @@ export default function App() {
               <header>
                 <h2 className="text-3xl font-bold tracking-tight mb-2">서비스 정보</h2>
                 <p className="text-gray-500">IN
+POCK 셀렉티드 캠페인(Selected Campaign)의 핵심 가치와 프로세스입니다.</p>
+              </header>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                  <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-4">
+                    <Target size={24} />
+                  </div>
+                  <h4 className="font-bold text-lg mb-2">콘텐츠 소재 자산화</h4>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    단순 도달을 넘어, 브랜드가 광고 소재로 평생 무료 활용 가능한 고품질 UGC 콘텐츠 자산을 확보합니다.
+                  </p>
+                </div>
+                <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                  <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-4">
+                    <Users size={24} />
+                  </div>
+                  <h4 className="font-bold text-lg mb-2">30만 크리에이터</h4>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    INPOCK이 보유한 30만 명 이상의 크리에이터 풀에서 카테고리 적합도와 제작 역량이 검증된 인원을 매칭합니다.
+                  </p>
+                </div>
+                <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                  <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-4">
+                    <Zap size={24} />
+                  </div>
+                  <h4 className="font-bold text-lg mb-2">광고 최적화 산출물</h4>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    워터마크 없는 클린본 영상과 파트너십 광고 코드를 제공하여 퍼포먼스 광고 효율을 극대화합니다.
+                  </p>
+                </div>
+              </div>
+              <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
+                <h3 className="font-bold text-xl mb-6">캠페인 프로세스</h3>
+                <div className="space-y-6">
+                  {[
+                    { step: '01', title: '캠페인 생성', desc: '브랜드가 콘텐츠 가이드 포함하여 캠페인 생성' },
+                    { step: '02', title: '크리에이터 모집', desc: 'INPOCK에서 모집 후 리스트 제공 (모집 인원의 2배수)' },
+                    { step: '03', title: '크리에이터 선택', desc: '브랜드가 리스트 중 최종 인원 선별' },
+                    { step: '04', title: '영상 전달 및 피드백', desc: '제작된 영상 확인 후 피드백(1회) 및 수정 진행' },
+                    { step: '05', title: '최종 산출물 전달', desc: '최종 영상, 클린본, 광고 코드 및 리포트 전달' },
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex gap-4">
+                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-500 text-sm">
+                        {item.step}
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-gray-800">{item.title}</h5>
+                        <p className="text-sm text-gray-500">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-emerald-900 text-white p-8 rounded-3xl shadow-xl">
+                <h3 className="font-bold text-xl mb-6">Pricing Packages (VAT 별도)</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { tier: 'Tier C', desc: '팔로워 1k+ / 조회수 5k+ 보장', prices: [{ n: '10명', p: '300만원' }, { n: '15명', p: '450만원' }, { n: '20명', p: '600만원' }] },
+                    { tier: 'Tier B', desc: '팔로워 5k+ / 조회수 10k+ 보장', prices: [{ n: '10명', p: '425만원' }, { n: '15명', p: '637만원' }, { n: '20명', p: '850만원' }] },
+                    { tier: 'Tier A', desc: '팔로워 10k+ / 조회수 20k+ 보장', prices: [{ n: '10명', p: '675만원' }, { n: '15명', p: '1012만원' }, { n: '20명', p: '1350만원' }] },
+                    { tier: '협찬 광고', desc: '팔로워 1k+ / 조회수 5k+ 보장', prices: [{ n: '10명', p: '50만원' }, { n: '15명', p: '75만원' }, { n: '20명', p: '100만원' }] },
+                  ].map((pkg) => (
+                    <div key={pkg.tier} className="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10">
+                      <h4 className="font-bold text-emerald-300 mb-1">{pkg.tier}</h4>
+                      <p className="text-xs text-emerald-50/60 mb-3">{pkg.desc}</p>
+                      <div className="space-y-1 text-sm">
+                        {pkg.prices.map(({ n, p }) => (
+                          <p key={n} className="flex justify-between">
+                            <span>{n}</span>
+                            <span className="font-bold">{p}</span>
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </div>
+  );
+}
