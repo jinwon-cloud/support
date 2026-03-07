@@ -26,7 +26,10 @@ export async function generateMail(params: {
   recipientTitle?: string;
   mailLength?: MailLengthType;
 }) {
-  const { type, brandName, brandDescription, meetingNotes, url, tone = 'professional', recipientName, recipientTitle, mailLength = 'default' } = params;
+  const {
+    type, brandName, brandDescription, meetingNotes, url,
+    tone = 'professional', recipientName, recipientTitle, mailLength = 'default'
+  } = params;
   const toneInstruction = TONE_INSTRUCTIONS[tone];
   const lengthInstruction = MAIL_LENGTH_INSTRUCTIONS[mailLength];
   const recipientInstruction = recipientName
@@ -46,17 +49,17 @@ export async function generateMail(params: {
     2. Agitation (문제 심화): 1회성 게시물에 그치는 기존 시딩의 한계와 광고 소재 고갈이 가져오는 손실을 언급하세요.
     3. Solution (해결책): INPOCK의 콘텐츠 소재 자산화가 어떻게 이 문제를 근본적으로 해결하는지 제시하세요.
     핵심 세일즈 포인트 (필수 반영):
-    - "콘텐츠는 1회용이 아닌 브랜드의 자산입니다."
-    - "광고 집행에 최적화된 클린본(워터마크 없음) 제공"
-    - "콘텐츠 2차 활용 평생 무료 (추가 비용 없음)"
-    - "30만 크리에이터 풀 중 성과가 검증된 인원만 선별"
+    - 콘텐츠는 1회용이 아닌 브랜드의 자산입니다.
+    - 광고 집행에 최적화된 클린본(워터마크 없음) 제공
+    - 콘텐츠 2차 활용 평생 무료 (추가 비용 없음)
+    - 30만 크리에이터 풀 중 성과가 검증된 인원만 선별
     작성 가이드:
     1. 언어: 한국어.
     2. 형식: 제목과 본문을 포함.
     3. URL 참고: 브랜드 URL이 있다면 해당 브랜드의 최근 캠페인이나 제품 특징을 언급하여 철저히 준비된 제안임을 어필하세요.
     4. 콜드메일: 호기심을 자극하고 짧은 미팅(15분 내외)을 제안하는 데 집중하세요.
     5. 팔로업메일: 미팅에서 논의된 가치를 재확인하고, 제안서가 브랜드의 목표 달성에 어떻게 기여할지 강조하세요.
-    (중요: 마크다운 강조 기호 ** 사용 금지. 깔끔한 평문으로 작성하세요.)
+    중요: 마크다운 강조 기호 별표 두 개 사용 금지. 깔끔한 평문으로 작성하세요.
   `;
   let prompt = "";
   if (type === "cold") {
@@ -97,10 +100,10 @@ export async function generateProposal(params: {
     2. 시장/브랜드 진단 (미팅 내용 및 URL 분석을 통한 날카로운 통찰)
     3. INPOCK DEAL 솔루션: 콘텐츠 소재 자산화 (클린본, 2차 활용 무료, 광고 코드 등 핵심 USPs 강조)
     4. 기대 효과 및 ROI (광고 효율 개선, 소재 제작 리소스 절감 등)
-    5. 실행 로드맵 (PDF의 상세 프로세스를 브랜드 일정에 맞춰 제안)
+    5. 실행 로드맵 (상세 프로세스를 브랜드 일정에 맞춰 제안)
     6. 맞춤형 패키지 제안 (브랜드 규모와 목표에 가장 적합한 Tier 추천 및 근거 제시)
     작성 가이드:
-    - (중요: 마크다운 강조 기호 ** 사용 금지. 헤더(#)나 불렛포인트(-)는 사용 가능.)
+    - 중요: 마크다운 강조 기호 별표 두 개 사용 금지. 헤더(#)나 불렛포인트(-)는 사용 가능.
     - 전문 용어를 적절히 섞어 전문성을 보여주되, 브랜드가 얻을 실질적인 이득(Benefit)을 명확히 하세요.
     - URL이 제공되었다면 해당 브랜드의 비주얼 톤과 주력 상품을 제안서 곳곳에 녹여내어 전담 기획자의 느낌을 주어야 합니다.
   `;
@@ -116,8 +119,3 @@ export async function generateProposal(params: {
   });
   return response.text;
 }
-```
----
-### 파일 2: `App.tsx`
-```
-https://github.com/jinwon-cloud/support/edit/main/inpock-sales-assistant/src/App.tsx
