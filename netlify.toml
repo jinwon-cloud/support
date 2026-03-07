@@ -1,0 +1,4 @@
+[build]
+  base = "inpock-sales-assistant"
+  command = "npm run build"
+  publish = "dist"
